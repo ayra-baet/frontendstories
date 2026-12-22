@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
 
+import errorImage from "../assets/error.webp";
+import postNotFound from "../assets/post-not-found.webp";
 import type { Post } from "../models/post";
 import postsService from "../services/posts.service";
 import getErrorMessage from "../utils/getErrorMessage";
+import NotFoundPage from "./NotFoundPage";
+
+function Bone({ className = "" }: { className?: string }) {
+  return <div className={`rounded-lg bg-lilac/25 ${className}`} />;
+}
 
 function PostPage() {
   const { slug } = useParams();
@@ -50,19 +57,83 @@ function PostPage() {
   }, [slug]);
 
   if (!slug) {
-    return <p>Post slug is missing</p>;
+    return <NotFoundPage />;
   }
 
   if (isLoading) {
-    return <p>Loading post...</p>;
+    return (
+      <div role="status" className="pt-12 pb-16 sm:pt-16 sm:pb-24">
+        <span className="sr-only">Loading story...</span>
+        <div className="container-page" aria-hidden="true">
+          <div className="mx-auto max-w-3xl motion-safe:animate-pulse">
+            <div className="flex gap-2">
+              <Bone className="h-7 w-20 rounded-full" />
+              <Bone className="h-7 w-24 rounded-full" />
+            </div>
+
+            <Bone className="mt-5 h-10 w-11/12 sm:h-14" />
+            <Bone className="mt-3 h-10 w-2/3 sm:h-14" />
+            <Bone className="mt-6 h-5 w-full bg-border" />
+            <Bone className="mt-3 h-5 w-4/5 bg-border" />
+            <div className="mt-14 space-y-4 border-t border-border pt-14">
+              <Bone className="border-bg h-4 w-full" />
+              <Bone className="border-bg h-4 w-full" />
+              <Bone className="border-bg h-4 w-5/6" />
+              <Bone className="border-bg h-4 w-3/4" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return (
+      <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
+        <img
+          src={errorImage}
+          alt=""
+          width={384}
+          height={384}
+          className="w-full max-w-xs sm:max-w-sm"
+          aria-hidden={true}
+        />
+        <h1 className="mt-6 text-3xl font-semibold sm:text-4xl">Oops!</h1>
+        <p
+          role="alert"
+          className="mt-3 max-w-md font-serif text-lg text-pretty text-muted-foreground"
+        >
+          {error}
+        </p>
+      </div>
+    );
   }
 
   if (!post) {
-    return <p>Post not found.</p>;
+    return (
+      <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
+        <img
+          src={postNotFound}
+          alt=""
+          width={384}
+          height={384}
+          className="w-full max-w-xs sm:max-w-sm"
+          aria-hidden={true}
+        />
+        <h1 className="mt-6 text-3xl font-semibold sm:text-4xl">
+          Story not found
+        </h1>
+        <p className="mt-3 max-w-md font-serif text-lg text-pretty text-muted-foreground">
+          The story you're looking for may have been moved or unpublished.
+        </p>
+        <Link
+          to="/"
+          className="mt-8 rounded-full bg-primary px-6 py-3 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:bg-primary-hover"
+        >
+          Browse all stories
+        </Link>
+      </div>
+    );
   }
 
   return (
