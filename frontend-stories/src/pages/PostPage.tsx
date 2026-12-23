@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 
 import errorImage from "../assets/error.webp";
 import postNotFound from "../assets/post-not-found.webp";
+import StatusMessage from "../components/StatusMessage";
 import type { Post } from "../models/post";
 import postsService from "../services/posts.service";
 import getErrorMessage from "../utils/getErrorMessage";
@@ -76,10 +77,10 @@ function PostPage() {
             <Bone className="mt-6 h-5 w-full bg-border" />
             <Bone className="mt-3 h-5 w-4/5 bg-border" />
             <div className="mt-14 space-y-4 border-t border-border pt-14">
-              <Bone className="border-bg h-4 w-full" />
-              <Bone className="border-bg h-4 w-full" />
-              <Bone className="border-bg h-4 w-5/6" />
-              <Bone className="border-bg h-4 w-3/4" />
+              <Bone className="h-4 w-full bg-border" />
+              <Bone className="h-4 w-full bg-border" />
+              <Bone className="h-4 w-5/6 bg-border" />
+              <Bone className="h-4 w-3/4 bg-border" />
             </div>
           </div>
         </div>
@@ -89,50 +90,28 @@ function PostPage() {
 
   if (error) {
     return (
-      <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
-        <img
-          src={errorImage}
-          alt=""
-          width={384}
-          height={384}
-          className="w-full max-w-xs sm:max-w-sm"
-          aria-hidden={true}
-        />
-        <h1 className="mt-6 text-3xl font-semibold sm:text-4xl">Oops!</h1>
-        <p
-          role="alert"
-          className="mt-3 max-w-md font-serif text-lg text-pretty text-muted-foreground"
-        >
-          {error}
-        </p>
-      </div>
+      <StatusMessage image={errorImage} title="Oops!" role="alert">
+        {error}
+      </StatusMessage>
     );
   }
 
   if (!post) {
     return (
-      <div className="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
-        <img
-          src={postNotFound}
-          alt=""
-          width={384}
-          height={384}
-          className="w-full max-w-xs sm:max-w-sm"
-          aria-hidden={true}
-        />
-        <h1 className="mt-6 text-3xl font-semibold sm:text-4xl">
-          Story not found
-        </h1>
-        <p className="mt-3 max-w-md font-serif text-lg text-pretty text-muted-foreground">
-          The story you're looking for may have been moved or unpublished.
-        </p>
-        <Link
-          to="/"
-          className="mt-8 rounded-full bg-primary px-6 py-3 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:bg-primary-hover"
-        >
-          Browse all stories
-        </Link>
-      </div>
+      <StatusMessage
+        image={postNotFound}
+        title="Story not found"
+        action={
+          <Link
+            to="/"
+            className="rounded-full bg-primary px-6 py-3 text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:bg-primary-hover"
+          >
+            Browse all stories
+          </Link>
+        }
+      >
+        The story you're looking for may have been moved or unpublished.
+      </StatusMessage>
     );
   }
 
