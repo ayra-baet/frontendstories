@@ -2,8 +2,8 @@
 @plugin "@tailwindcss/typography";
 
 @theme inline {
-    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    --font-sans: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+    --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
     --font-serif: "Newsreader", Georgia, serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
