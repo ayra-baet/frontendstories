@@ -25,7 +25,7 @@ function isUnauthenticatedError(error: unknown): boolean {
   );
 }
 
-export function AuthProvider({ children }: AuthProviderProps) {
+function AuthProvider({ children }: AuthProviderProps) {
   const [authState, setAuthState] = useState<AuthState>({
     user: null,
     isLoading: true,
@@ -181,3 +181,5 @@ export function AuthProvider({ children }: AuthProviderProps) {
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
   );
 }
+
+export default AuthProvider;
