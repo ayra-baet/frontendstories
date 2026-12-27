@@ -1,56 +1,16 @@
-import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import errorImage from "../assets/error.webp";
 import postNotFound from "../assets/post-not-found.webp";
 import StatusMessage from "../components/StatusMessage";
-import type { Post } from "../models/post";
-import PostArticle from "../post/PostArticle";
-import PostSkeleton from "../post/PostSkeleton";
-import postsService from "../services/posts.service";
-import getErrorMessage from "../utils/getErrorMessage";
+import PostArticle from "../features/posts/PostArticle";
+import PostSkeleton from "../features/posts/PostSkeleton";
+import { usePost } from "../features/posts/usePost";
 import NotFoundPage from "./NotFoundPage";
 
 function PostPage() {
   const { slug } = useParams();
-
-  const [post, setPost] = useState<Post | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!slug) return;
-
-    let ignore = false;
-
-    async function fetchPost(currentSlug: string) {
-      setIsLoading(true);
-      setError(null);
-
-      try {
-        const result = await postsService.getPostBySlug(currentSlug);
-
-        if (!ignore) {
-          setPost(result);
-        }
-      } catch (err) {
-        if (!ignore) {
-          setError(getErrorMessage(err));
-          setPost(null);
-        }
-      } finally {
-        if (!ignore) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    fetchPost(slug);
-
-    return () => {
-      ignore = true;
-    };
-  }, [slug]);
+  const { post, isLoading, error } = usePost(slug);
 
   if (!slug) {
     return <NotFoundPage />;
